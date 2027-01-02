@@ -1,0 +1,67 @@
+/* Une seule palette, celle des jeux : la page est la même en mode sombre. */
+@font-face{font-family:Kanit;font-weight:900;font-style:italic;font-display:swap;src:url(polices/kanit-latin-900-italic.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(polices/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(polices/barlow-latin-700-normal.woff2) format("woff2")}
+:root{--encre:#12101c;--rouge:#c8102e;--jaune:#ffd21f;--ciel:#68c7f6;--ble:#f4cd7e;--herbe:#58a870;--bleu:#0f5878;--marge:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light;scroll-behavior:smooth}
+body{margin:0;background:var(--encre);color:var(--encre);font:500 17px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,p,ul,figure{margin:0}
+h2{font:italic 900 clamp(34px,4.4vw,52px)/1.05 Kanit,Impact,sans-serif;text-wrap:balance}
+a:focus-visible{outline:4px solid #fff;outline-offset:3px}
+
+/* L'affiche va d'un bord à l'autre ; au-delà de sa largeur, le ciel et l'herbe continuent. */
+header{background:linear-gradient(var(--ciel) 78%,var(--herbe) 78%)}
+header img{width:100%;max-width:1680px;margin:auto;image-rendering:pixelated}
+nav{background:var(--encre);color:#fff;padding:22px var(--marge);display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+nav p{font-size:19px;flex:1 1 300px}
+nav div{display:flex;flex-wrap:wrap;gap:16px}
+.jouer{display:inline-flex;align-items:center;min-height:52px;padding:6px 28px;background:var(--jaune);color:var(--encre);font:italic 900 21px/1.1 Kanit,Impact,sans-serif;text-decoration:none;border:4px solid var(--encre);box-shadow:5px 5px 0 var(--encre);transform:skewX(-8deg)}
+nav .jouer{border-color:var(--jaune);box-shadow:none}
+.jouer:hover{background:#fff}
+.jouer:active{transform:skewX(-8deg) translate(3px,3px);box-shadow:2px 2px 0 var(--encre)}
+
+article,#affiche{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(36px,5vw,72px) max(var(--marge),50vw - 660px)}
+article:nth-of-type(3n+1){background:var(--ble)}
+article:nth-of-type(3n+2){background:var(--rouge);color:#fff}
+article:nth-of-type(3n){background:var(--bleu);color:#fff}
+article:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+article:nth-of-type(even) img{order:1}
+article img,#affiche img{border:5px solid var(--encre);box-shadow:10px 10px 0 var(--encre);width:100%}
+.genre{font-weight:700;font-size:19px;margin:6px 0 14px}
+ul{padding-left:1.1em;margin:14px 0 24px}
+li{margin:4px 0}
+.bientot{display:inline-block;padding:10px 22px;border:3px dashed currentColor;font:italic 900 20px/1.1 Kanit,Impact,sans-serif;transform:skewX(-8deg)}
+
+#heros{background:var(--ciel);padding-top:clamp(36px,5vw,72px)}
+.deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(24px,5vw,72px);padding:0 max(var(--marge),50vw - 660px)}
+figure{display:grid;grid-template-rows:310px auto;gap:18px}
+figure img{align-self:end;justify-self:start;width:auto;height:290px;image-rendering:pixelated}
+figure:nth-child(2) img{height:auto;width:402px}
+figcaption p{max-width:44ch;margin-top:8px}
+
+/* Bao poursuit Ewen ; 12 images par foulée. */
+.piste{height:190px;margin-top:20px;overflow:hidden;background:linear-gradient(transparent 128px,#80cc8a 128px 134px,var(--herbe) 134px)}
+.piste div{display:flex;gap:70px;align-items:end;height:160px;width:max-content;animation:file 11s linear infinite}
+.piste i{image-rendering:pixelated;background-repeat:no-repeat}
+.piste .ewen{width:150px;height:156px;background-image:url(images/ewen_course.webp);background-size:1800px 156px;animation:foulee-ewen .7s steps(12) infinite}
+.piste .bao{width:168px;height:138px;background-image:url(images/bao_course.webp);background-size:2016px 138px;animation:foulee-bao .6s steps(12) infinite}
+@keyframes file{from{transform:translateX(-400px)}to{transform:translateX(100vw)}}
+@keyframes foulee-ewen{to{background-position-x:-1800px}}
+@keyframes foulee-bao{to{background-position-x:-2016px}}
+
+#affiche{background:var(--herbe);grid-template-columns:minmax(0,340px) minmax(0,1fr)}
+#affiche p{margin:10px 0 24px;max-width:46ch}
+footer{color:#fff;padding:28px var(--marge)}
+
+@media(max-width:640px){
+article,article:nth-of-type(even),#affiche{grid-template-columns:minmax(0,1fr)}
+article:nth-of-type(even) img{order:0}
+nav .jouer{flex:1 1 auto;justify-content:center;padding-inline:16px}
+.deux{grid-template-columns:minmax(0,1fr)}
+figure{grid-template-rows:auto auto}
+figure img{height:220px}
+figure:nth-child(2) img{width:min(300px,100%)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.piste *{animation:none!important}.piste div{transform:translateX(5vw)}}
